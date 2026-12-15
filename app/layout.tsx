@@ -17,26 +17,24 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "Video Downloader — Download Supported Videos in Multiple Formats",
+    default: "Download videos from supported links",
     template: "%s — Reel",
   },
   description:
-    "Download supported online videos in your preferred quality and format with a fast, simple video downloader.",
+    "Paste a video link to see available formats. No Reel account needed; some sites and links aren't supported.",
   icons: {
     icon: "/favicon.ico",
   },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Video Downloader",
-    description:
-      "Paste a supported video link, choose your preferred format and quality, and download it directly to your device.",
+    title: "Download videos from supported links",
+    description: "See which formats are available for a video link. No Reel account needed.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Video Downloader",
-    description:
-      "Paste a supported video link, choose your preferred format and quality, and download it directly to your device.",
+    title: "Download videos from supported links",
+    description: "See which formats are available for a video link. No Reel account needed.",
   },
 };
 

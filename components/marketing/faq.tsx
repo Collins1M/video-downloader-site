@@ -6,19 +6,19 @@ import { ChevronDown } from "lucide-react";
 const FAQS = [
   {
     q: "Which sites are supported?",
-    a: "Reel works with publicly accessible, non-DRM video sources. Not every website is supported — if a link doesn't work, the source may not be compatible.",
+    a: "Reel supports some publicly accessible video sources, but not every site or link works. Content that requires a site login or is protected may not be available.",
   },
   {
     q: "Is there a size or length limit?",
     a: "Yes. Very large files may exceed the maximum supported size, in which case you'll see a clear error rather than a stalled download.",
   },
   {
-    q: "Do I need an account?",
-    a: "No. Analyzing and downloading both work anonymously — there's no sign-up step.",
+    q: "Do I need a Reel account?",
+    a: "No. You can use Reel without signing up. A source may still restrict access to its own logged-in users; Reel can't access content behind those restrictions.",
   },
   {
     q: "What happens to the file after I download it?",
-    a: "The temporary copy used to build your download is deleted from our servers right after it's sent to your browser, or automatically after a short window if it's never picked up.",
+    a: "The file is temporarily prepared on our server and removed after it is downloaded or expires. Reel doesn't keep a library of your downloads.",
   },
   {
     q: "Can I download content I don't have rights to?",

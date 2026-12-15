@@ -1,36 +1,33 @@
 import { DownloaderPanel } from "./downloader-panel";
-import { Waveform } from "@/components/waveform";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-16 sm:pb-28 sm:pt-24">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-64 opacity-[0.15] sm:h-80">
-        <Waveform className="h-full" />
-      </div>
+    <section id="download" className="relative isolate overflow-hidden px-6 pb-20 pt-16 sm:pb-28 sm:pt-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]"
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(255, 169, 77, 0.08), transparent 68%)",
+        }}
+      />
 
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-          No account required
-        </span>
+        <p className="mb-5 text-sm text-ink-muted">No Reel account needed</p>
 
         <h1 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
-          Download videos.
-          <br />
-          <span className="text-amber">Simple. Fast.</span>
+          See what&apos;s available from your link.
         </h1>
-
-        <p className="mt-5 max-w-md text-balance text-base leading-relaxed text-ink-muted sm:text-lg">
-          Paste a supported video link, choose your preferred format and quality, and download it
-          directly to your device.
+        <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-muted sm:text-lg">
+          Paste a link to see which video, audio, or image formats the source makes available.
         </p>
 
-        <div className="mt-10 w-full">
+        <div className="mt-9 w-full">
           <DownloaderPanel />
         </div>
 
-        <p className="mt-6 font-mono text-xs text-ink-muted/70">
-          Works with publicly accessible video sources. Not every website is supported.
+        <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-muted/75">
+          Some links aren&apos;t supported. Only download content you own or have permission to save.
         </p>
       </div>
     </section>

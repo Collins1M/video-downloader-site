@@ -28,12 +28,12 @@ export function AgeConsentModal({ isOpen, onConfirm, onCancel }: AgeConsentModal
             <ShieldAlert className="h-6 w-6 text-amber" />
           </div>
           <div>
-            <h3 className="font-display text-lg font-semibold text-ink">18+ Content Warning</h3>
-            <p className="font-mono text-xs text-amber/90">Age Verification Required</p>
+            <h3 className="font-display text-lg font-medium text-ink">Age-restricted content</h3>
+            <p className="text-sm text-ink-muted">Please confirm your age to continue</p>
           </div>
         </div>
 
-        <p className="mt-4 font-mono text-xs leading-relaxed text-ink-muted">
+        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
           This video content is age-restricted or restricted to specific audiences by the platform.
           Please confirm that you meet the legal age requirement (18+) to proceed with analyzing and downloading this video.
         </p>
@@ -42,17 +42,17 @@ export function AgeConsentModal({ isOpen, onConfirm, onCancel }: AgeConsentModal
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-line px-4 py-2.5 font-mono text-xs text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+            className="rounded-lg border border-line px-4 py-2.5 text-sm text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="flex items-center justify-center gap-2 rounded-xl bg-amber px-5 py-2.5 font-mono text-xs font-semibold text-void transition-all hover:bg-amber-bright active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-lg bg-amber px-5 py-2.5 text-sm font-medium text-void transition-colors hover:bg-amber-bright"
           >
             <CheckCircle className="h-4 w-4" />
-            Confirm & Continue
+            Continue
           </button>
         </div>
       </div>

@@ -110,9 +110,9 @@ describe("DownloaderPanel", () => {
   });
 
   async function typeUrlAndAnalyze(user: ReturnType<typeof userEvent.setup>) {
-    const input = screen.getByPlaceholderText("Paste video URL here...");
+    const input = screen.getByPlaceholderText("Paste a video link");
     await user.type(input, "https://example.com/video");
-    await user.click(screen.getByRole("button", { name: /analyze video/i }));
+    await user.click(screen.getByRole("button", { name: /check link/i }));
   }
 
   it("renders the URL input initially", () => {
@@ -121,7 +121,7 @@ describe("DownloaderPanel", () => {
         <DownloaderPanel />
       </ThemeProvider>,
     );
-    expect(screen.getByPlaceholderText("Paste video URL here...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Paste a video link")).toBeInTheDocument();
   });
 
   it("shows results after a successful analyze", async () => {
@@ -159,6 +159,21 @@ describe("DownloaderPanel", () => {
     await waitFor(() => expect(screen.getByText("Please enter a valid video URL.")).toBeInTheDocument());
   });
 
+  it("shows a clear error if analysis rejects instead of leaving the loading state", async () => {
+    const user = userEvent.setup();
+    analyzeVideoMock.mockRejectedValue(new Error("network unavailable"));
+
+    render(
+      <ThemeProvider>
+        <DownloaderPanel />
+      </ThemeProvider>,
+    );
+    await typeUrlAndAnalyze(user);
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong."));
+    expect(screen.queryByText("Checking this link")).not.toBeInTheDocument();
+  });
+
   it("opens an SSE stream on download and updates progress as events arrive", async () => {
     const user = userEvent.setup();
     analyzeVideoMock.mockResolvedValue(analyzeResponse);
@@ -176,7 +191,7 @@ describe("DownloaderPanel", () => {
     await user.click(downloadButtons[0]);
 
     await waitFor(() => expect(createDownloadMock).toHaveBeenCalledWith("https://example.com/video", "1080p-mp4", false));
-    expect(screen.getByText(/preparing your download/i)).toBeInTheDocument();
+    expect(screen.getByText(/preparing your file/i)).toBeInTheDocument();
 
     await waitFor(() => expect(MockEventSource.instances).toHaveLength(1));
     const source = MockEventSource.instances[0];
@@ -228,6 +243,7 @@ describe("DownloaderPanel", () => {
 
     source.emit({ jobId: "job1", status: "completed", progress: 100 });
 
+    await waitFor(() => expect(screen.getByText("The file is ready. Transferring it now…")).toBeInTheDocument());
     await waitFor(() => expect(clickSpy).toHaveBeenCalled());
     expect(source.closed).toBe(true);
 
@@ -307,7 +323,7 @@ describe("DownloaderPanel", () => {
 
     const downloadButtons = screen.getAllByRole("button", { name: /download 1080p mp4/i });
     await user.click(downloadButtons[0]);
-    await waitFor(() => expect(screen.getByText(/preparing your download/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/preparing your file/i)).toBeInTheDocument());
     await waitFor(() => expect(MockEventSource.instances).toHaveLength(1));
     const source = MockEventSource.instances[0];
 
@@ -315,6 +331,6 @@ describe("DownloaderPanel", () => {
 
     expect(cancelJobMock).toHaveBeenCalledWith("job1");
     expect(source.closed).toBe(true);
-    await waitFor(() => expect(screen.getByPlaceholderText("Paste video URL here...")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByPlaceholderText("Paste a video link")).toBeInTheDocument());
   });
 });

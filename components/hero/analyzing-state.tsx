@@ -1,44 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Waveform } from "@/components/waveform";
-
-const STAGES = ["Checking URL", "Fetching media information", "Detecting available formats"];
+import { LoaderCircle } from "lucide-react";
 
 export function AnalyzingState() {
-  const [stageIndex, setStageIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setStageIndex((i) => Math.min(i + 1, STAGES.length - 1));
-    }, 1400);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <div className="animate-fade-up rounded-2xl border border-line bg-surface px-6 py-8 text-center sm:px-10 sm:py-10">
-      <div className="mx-auto h-16 w-full max-w-sm sm:h-20">
-        <Waveform active className="justify-center" />
+    <div
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+      className="flex items-start gap-4 rounded-xl border border-line bg-surface px-5 py-6 sm:px-7"
+    >
+      <LoaderCircle className="mt-0.5 h-5 w-5 flex-none animate-spin text-amber" aria-hidden="true" />
+      <div>
+        <p className="font-medium">Checking this link</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+          We&apos;re checking which formats the source makes available. This can take a few seconds.
+        </p>
       </div>
-
-      <p className="mt-6 font-display text-lg font-medium" aria-live="polite">
-        Analyzing video…
-      </p>
-
-      <ul
-        aria-live="polite"
-        className="mt-4 flex flex-col items-center gap-1.5 font-mono text-xs text-ink-muted"
-      >
-        {STAGES.map((stage, i) => (
-          <li
-            key={stage}
-            className={`transition-opacity duration-300 ${i <= stageIndex ? "opacity-100" : "opacity-30"} ${i === stageIndex ? "text-amber" : ""}`}
-          >
-            {i < stageIndex ? "✓ " : i === stageIndex ? "› " : "  "}
-            {stage}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

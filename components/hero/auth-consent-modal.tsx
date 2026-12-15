@@ -27,20 +27,21 @@ export function AuthConsentModal({ isOpen, onClose }: AuthConsentModalProps) {
             <Lock className="h-6 w-6 text-amber" />
           </div>
           <div>
-            <h3 className="font-display text-lg font-semibold text-ink">Authentication Required</h3>
-            <p className="font-mono text-xs text-amber/90">Login / Cookies Needed</p>
+            <h3 className="font-display text-lg font-medium text-ink">Couldn&apos;t access this link</h3>
+            <p className="text-sm text-ink-muted">This link may be private or restricted</p>
           </div>
         </div>
 
-        <p className="mt-4 font-mono text-xs leading-relaxed text-ink-muted">
-          This content (such as private posts, stories, or restricted media) is protected and requires authentication to access. Please ensure you are logged in or provide valid session cookies in the backend configuration.
+        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+          It may be private or require signing in to the source site. Reel can&apos;t sign in to sites
+          for you, so try a public link or another source.
         </p>
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-amber px-5 py-2.5 font-mono text-xs font-semibold text-void transition-all hover:bg-amber-bright active:scale-95"
+            className="rounded-lg bg-amber px-5 py-2.5 text-sm font-medium text-void transition-colors hover:bg-amber-bright"
           >
             Got it
           </button>

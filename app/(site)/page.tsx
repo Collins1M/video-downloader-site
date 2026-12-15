@@ -1,5 +1,3 @@
-"use client";
-
 import { Hero } from "@/components/hero/hero";
 import { HowItWorks } from "@/components/marketing/how-it-works";
 import { Features } from "@/components/marketing/features";
@@ -13,7 +11,7 @@ const structuredData = {
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Web",
   description:
-    "Download supported online videos in your preferred quality and format with a fast, simple video downloader.",
+    "Check available formats for videos from supported online sources.",
   offers: {
     "@type": "Offer",
     price: "0",
@@ -26,7 +24,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <Hero />
       <HowItWorks />

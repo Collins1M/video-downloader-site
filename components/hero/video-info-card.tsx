@@ -2,8 +2,6 @@ import type { VideoInfo, FormatOption } from "@video-downloader/types";
 import { formatDuration, getHighResThumbnail } from "@/lib/format";
 import { getBrandTheme } from "@/lib/theme";
 
-// One source of truth for the platform gradients: the card background, the label text and the
-// dot all derive from these stops (the card uses a translucent version, the label/dot full strength).
 const BRAND_GRADIENT_STOPS = {
   instagram: ["131,58,180", "253,29,29", "252,176,69"],
   tiktok: ["0,242,254", "254,44,85"],
@@ -17,14 +15,12 @@ function brandGradient(platform: keyof typeof BRAND_GRADIENT_STOPS, alpha: numbe
 
 export function VideoInfoCard({
   video,
-  themeName,
   itemIndex,
   formats,
   onClick,
   onThumbnailClick,
 }: {
   video: VideoInfo;
-  themeName?: string;
   itemIndex?: number;
   formats?: FormatOption[];
   onClick?: () => void;
@@ -39,21 +35,7 @@ export function VideoInfoCard({
     (formats ? formats.some((f) => f.type === "video" || f.type === "gif") : !isInstagram);
   const thumbUrl = getHighResThumbnail(video.thumbnail, video.source);
 
-  let cardStyle: React.CSSProperties = {};
-  if (isInstagram) {
-    cardStyle = {
-      background: brandGradient("instagram", 0.28),
-      boxShadow: brandTheme.glowShadow,
-    };
-  } else if (isTikTok) {
-    cardStyle = {
-      background: brandGradient("tiktok", 0.24),
-      boxShadow: brandTheme.glowShadow,
-    };
-  }
-
   const brandKey = isInstagram ? "instagram" : isTikTok ? "tiktok" : undefined;
-  // Label text is filled with the same gradient as the card; plain muted text for other sites.
   const labelStyle: React.CSSProperties | undefined = brandKey
     ? {
       backgroundImage: brandGradient(brandKey, 1),
@@ -73,11 +55,10 @@ export function VideoInfoCard({
 
   return (
     <div
-      style={cardStyle}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
-      className={`relative flex animate-fade-up flex-col gap-4 rounded-2xl border border-line bg-surface p-4 transition-all duration-300 sm:p-5 ${onClick ? "cursor-pointer hover:border-amber/50 hover:shadow-lg" : ""
+      className={`relative flex animate-fade-up flex-col gap-4 rounded-xl border border-line bg-surface p-4 transition-colors sm:p-5 ${onClick ? "cursor-pointer hover:border-amber/50" : ""
         }`}
     >
       <div className="flex items-center justify-between px-1">
@@ -93,15 +74,15 @@ export function VideoInfoCard({
 
           <p
             style={labelStyle}
-            className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] ${brandKey ? "" : "text-ink-muted"}`}
+            className={`text-xs font-medium ${brandKey ? "" : "text-ink-muted"}`}
           >
-            {brandTheme.badgeLabel || `Detected on ${themeName || video.source}`}
+            {brandTheme.badgeLabel || video.source}
           </p>
         </div>
 
         {itemIndex !== undefined && (
-          <span className="rounded-full bg-surface-raised px-2 py-0.5 font-mono text-[10px] text-ink-muted">
-            {isVideo ? `Video #${itemIndex + 1}` : `Photo #${itemIndex + 1}`}
+          <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs text-ink-muted">
+            {isVideo ? `Video ${itemIndex + 1}` : `Photo ${itemIndex + 1}`}
           </span>
         )}
       </div>
@@ -109,7 +90,7 @@ export function VideoInfoCard({
       <div className="flex gap-4 sm:gap-5">
         <div
           onClick={handleThumbClick}
-          className={`relative ${isVideo ? "aspect-video" : "aspect-square"} w-28 flex-none overflow-hidden rounded-lg bg-surface-raised sm:w-40 ${onThumbnailClick ? "cursor-pointer group hover:ring-2 hover:ring-amber/50 transition-all" : ""
+          className={`group relative ${isVideo ? "aspect-video" : "aspect-square"} w-28 flex-none overflow-hidden rounded-lg bg-surface-raised sm:w-40 ${onThumbnailClick ? "cursor-pointer hover:ring-2 hover:ring-amber/50 transition-all" : ""
             }`}
         >
           {video.thumbnail ? (
@@ -134,7 +115,7 @@ export function VideoInfoCard({
             </div>
           )}
           <span className="absolute bottom-1 right-1 rounded bg-void/80 px-1.5 py-0.5 font-mono text-[10px] tabular text-ink">
-            {video.duration > 0 ? formatDuration(video.duration) : isVideo ? "VIDEO" : "PHOTO"}
+            {video.duration > 0 ? formatDuration(video.duration) : isVideo ? "Video" : "Photo"}
           </span>
         </div>
 

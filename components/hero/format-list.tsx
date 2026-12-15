@@ -42,7 +42,7 @@ function FormatRow({
         className="flex-none rounded-lg border border-line p-2.5 text-ink-muted transition-colors hover:border-amber/50 hover:text-amber disabled:pointer-events-none disabled:opacity-40 sm:px-4 sm:py-2"
       >
         <Download className="h-4 w-4 sm:hidden" strokeWidth={1.5} />
-        <span className="hidden font-mono text-xs uppercase tracking-wide sm:inline">Download</span>
+        <span className="hidden text-sm sm:inline">Download</span>
       </button>
     </li>
   );
@@ -66,8 +66,8 @@ export function FormatList({
     <div className="animate-fade-up space-y-6">
       {video.length > 0 && (
         <div>
-          <p className="mb-2 px-1 font-mono text-xs uppercase tracking-wider text-ink-muted">Video</p>
-          <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <p className="mb-2 px-1 text-sm text-ink-muted">Video</p>
+          <ul className="overflow-hidden rounded-lg border border-line bg-surface">
             {video.map((f) => (
               <FormatRow key={f.id} format={f} onSelect={onSelect} disabled={disabled} />
             ))}
@@ -77,10 +77,10 @@ export function FormatList({
 
       {image.length > 0 && (
         <div>
-          <p className="mb-2 px-1 font-mono text-xs uppercase tracking-wider text-ink-muted">
-            Photo / Image
+          <p className="mb-2 px-1 text-sm text-ink-muted">
+            Photo or image
           </p>
-          <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="overflow-hidden rounded-lg border border-line bg-surface">
             {image.map((f) => (
               <FormatRow key={f.id} format={f} onSelect={onSelect} disabled={disabled} />
             ))}
@@ -90,10 +90,10 @@ export function FormatList({
 
       {gif.length > 0 && (
         <div>
-          <p className="mb-2 px-1 font-mono text-xs uppercase tracking-wider text-ink-muted">
+          <p className="mb-2 px-1 text-sm text-ink-muted">
             Animated GIF
           </p>
-          <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <ul className="overflow-hidden rounded-lg border border-line bg-surface">
             {gif.map((f) => (
               <FormatRow key={f.id} format={f} onSelect={onSelect} disabled={disabled} />
             ))}
@@ -103,8 +103,8 @@ export function FormatList({
 
       {audio.length > 0 && (
         <div>
-          <p className="mb-2 px-1 font-mono text-xs uppercase tracking-wider text-ink-muted">Audio</p>
-          <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <p className="mb-2 px-1 text-sm text-ink-muted">Audio</p>
+          <ul className="overflow-hidden rounded-lg border border-line bg-surface">
             {audio.map((f) => (
               <FormatRow key={f.id} format={f} onSelect={onSelect} disabled={disabled} />
             ))}
@@ -113,7 +113,7 @@ export function FormatList({
       )}
 
       {video.length === 0 && audio.length === 0 && gif.length === 0 && image.length === 0 && (
-        <p className="rounded-2xl border border-line bg-surface p-6 text-center font-mono text-sm text-ink-muted">
+        <p className="rounded-lg border border-line bg-surface p-6 text-center text-sm text-ink-muted">
           No downloadable formats were found for this media.
         </p>
       )}

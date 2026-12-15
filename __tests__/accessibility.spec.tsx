@@ -101,7 +101,7 @@ describe("Accessibility (axe)", () => {
   it("download progress", async () => {
     const { container } = render(
       <ThemeProvider>
-        <DownloadProgress progress={42} formatLabel="1080p · mp4" onCancel={() => {}} />
+        <DownloadProgress progress={42} formatLabel="1080p · mp4" phase="processing" onCancel={() => {}} />
       </ThemeProvider>,
     );
     expect(await axe(container)).toHaveNoViolations();

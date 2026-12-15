@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const NAV_LINKS = [
+  { href: "#download", label: "Download" },
   { href: "#how-it-works", label: "How it works" },
-  { href: "#features", label: "Features" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -17,7 +17,7 @@ export function SiteHeader() {
           Reel
         </Link>
 
-        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-wider text-ink-muted md:flex">
+        <nav className="hidden items-center gap-8 text-sm text-ink-muted md:flex">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className="transition-colors hover:text-ink">
               {link.label}

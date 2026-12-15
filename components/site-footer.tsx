@@ -13,12 +13,11 @@ export function SiteFooter() {
               Reel
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Your downloads are delivered to your device. Temporary processing data is
-              automatically removed.
+              Files are prepared temporarily and removed after download or expiry.
             </p>
           </div>
 
-          <div className="max-w-lg font-mono text-xs leading-relaxed text-ink-muted/80">
+          <div className="max-w-lg text-sm leading-relaxed text-ink-muted">
             <p>
               This service is intended for downloading content that you own, have permission to
               download, or that is made available for downloading by its source. Respect
@@ -29,14 +28,14 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line/60 pt-6 text-xs text-ink-muted/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Reel.</p>
-          <nav className="flex items-center gap-4 font-mono">
+          <nav className="flex items-center gap-4">
             <Link href="/terms" className="transition-colors hover:text-ink">
               Terms
             </Link>
             <Link href="/privacy" className="transition-colors hover:text-ink">
               Privacy
             </Link>
-            <span>Built for content you&apos;re authorized to download.</span>
+            <span>For content you have permission to save.</span>
           </nav>
         </div>
       </div>

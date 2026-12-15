@@ -47,7 +47,7 @@ export function UrlInputForm({
           autoCapitalize="off"
           spellCheck={false}
           aria-label="Video URL"
-          placeholder="Paste video URL here..."
+          placeholder="Paste a video link"
           value={url}
           onChange={(e) => onUrlChange(e.target.value)}
           disabled={disabled}
@@ -67,7 +67,7 @@ export function UrlInputForm({
           <button
             type="button"
             onClick={handlePaste}
-            className="flex-none rounded-md px-3 py-1.5 font-mono text-xs uppercase tracking-wide text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+            className="flex-none rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
           >
             Paste
           </button>
@@ -80,7 +80,7 @@ export function UrlInputForm({
         className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber py-3.5 font-display text-sm font-medium tracking-tight text-void transition-all hover:bg-amber-bright disabled:cursor-not-allowed disabled:bg-surface-raised disabled:text-ink-muted sm:mx-auto sm:w-auto sm:px-10"
       >
         {disabled && <Loader2 className="h-4 w-4 animate-spin" />}
-        {disabled ? "Analyzing…" : "Analyze video"}
+        {disabled ? "Checking link…" : "Check link"}
       </button>
     </form>
   );

@@ -22,10 +22,6 @@ module.exports = {
         mono: ["var(--font-mono)", "monospace"],
       },
       keyframes: {
-        "waveform-pulse": {
-          "0%, 100%": { transform: "scaleY(0.3)" },
-          "50%": { transform: "scaleY(1)" },
-        },
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(8px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },

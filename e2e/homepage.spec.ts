@@ -52,19 +52,19 @@ test.describe("Homepage — download flow (happy path)", () => {
 
     await page.goto("/");
 
-    await page.getByPlaceholder("Paste video URL here...").fill("https://example.com/video");
-    await page.getByRole("button", { name: /analyze video/i }).click();
+    await page.getByPlaceholder("Paste a video link").fill("https://example.com/video");
+    await page.getByRole("button", { name: /check link/i }).click();
 
-    await expect(page.getByText("Analyzing video…")).toBeVisible();
+    await expect(page.getByText("Checking this link")).toBeVisible();
     await expect(page.getByText("E2E Test Video")).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText("example.com")).toBeVisible();
 
     await page.getByRole("button", { name: /download 1080p mp4/i }).click();
 
-    await expect(page.getByText(/preparing your download/i)).toBeVisible();
+    await expect(page.getByText(/transferring it now/i)).toBeVisible();
 
-    // Wait for completion — the panel returns to idle shortly after the download is handed off.
-    await expect(page.getByPlaceholder("Paste video URL here...")).toBeVisible({ timeout: 15_000 });
+    // The results remain visible so another available format can be selected.
+    await expect(page.getByRole("button", { name: /download 1080p mp4/i })).toBeVisible({ timeout: 15_000 });
   });
 
   test("shows a friendly error for an invalid URL", async ({ page, next }) => {
@@ -86,8 +86,8 @@ test.describe("Homepage — download flow (happy path)", () => {
     });
 
     await page.goto("/");
-    await page.getByPlaceholder("Paste video URL here...").fill("not-a-real-url");
-    await page.getByRole("button", { name: /analyze video/i }).click();
+    await page.getByPlaceholder("Paste a video link").fill("not-a-real-url");
+    await page.getByRole("button", { name: /check link/i }).click();
 
     await expect(page.getByText("Please enter a valid video URL.")).toBeVisible();
   });

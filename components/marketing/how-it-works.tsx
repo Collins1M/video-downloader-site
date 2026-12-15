@@ -1,18 +1,15 @@
 const STEPS = [
   {
-    code: "00:01",
     title: "Paste",
-    body: "Paste a supported video URL into the field above.",
+    body: "Add a link from a supported source.",
   },
   {
-    code: "00:02",
-    title: "Choose",
-    body: "Select the resolution, container, or audio quality you want.",
+    title: "Check the options",
+    body: "See which formats are available for that link.",
   },
   {
-    code: "00:03",
-    title: "Download",
-    body: "Your file is processed and streamed straight to your device.",
+    title: "Save your file",
+    body: "Choose a format and save the prepared file to your device.",
   },
 ];
 
@@ -24,11 +21,11 @@ export function HowItWorks() {
           How it works
         </h2>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {STEPS.map((step) => (
-            <div key={step.code} className="bg-surface p-6 sm:p-8">
-              <p className="font-mono text-sm tabular text-amber">{step.code}</p>
-              <p className="mt-4 font-display text-lg font-medium">{step.title}</p>
+        <div className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-10">
+          {STEPS.map((step, index) => (
+            <div key={step.title} className="border-t border-line pt-4">
+              <p className="text-sm text-ink-muted">Step {index + 1}</p>
+              <h3 className="mt-3 font-display text-lg font-medium">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.body}</p>
             </div>
           ))}

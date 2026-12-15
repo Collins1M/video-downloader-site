@@ -19,7 +19,7 @@ module.exports = {
       fontFamily: {
         display: ["var(--font-poppins)", "sans-serif"],
         body: ["var(--font-poppins)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        mono: ["var(--font-poppins)", "sans-serif"],
       },
       keyframes: {
         "fade-up": {

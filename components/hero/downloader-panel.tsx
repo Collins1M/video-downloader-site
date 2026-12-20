@@ -392,7 +392,7 @@ export function DownloaderPanel() {
         <div className="space-y-6">
           {flow.result.isPlaylist && flow.result.videos && flow.result.videos.length > 1 ? (
             <GalleryResults
-              result={flow.result}
+              result={{ ...flow.result, videos: flow.result.videos }}
               isDownloading={Boolean(batchProgress?.isDownloading)}
               onDownloadAll={handleDownloadAll}
               onSelectFormat={handleSelectFormat}

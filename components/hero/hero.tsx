@@ -1,14 +1,31 @@
+"use client";
+
 import { DownloaderPanel } from "./downloader-panel";
+import { useTheme } from "@/components/theme-provider";
+
+function hexToRgb(hex: string): string {
+  let cleanHex = hex.replace("#", "");
+  if (cleanHex.length === 3) {
+    cleanHex = cleanHex.split("").map((c) => c + c).join("");
+  }
+  const num = parseInt(cleanHex, 16);
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  return `${r}, ${g}, ${b}`;
+}
 
 export function Hero() {
+  const { theme } = useTheme();
+  const rgb = hexToRgb(theme.primary);
+
   return (
     <section id="download" className="relative isolate overflow-hidden px-6 pb-20 pt-16 sm:pb-28 sm:pt-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]"
         style={{
-          background:
-            "radial-gradient(ellipse at 50% 0%, rgba(255, 169, 77, 0.08), transparent 68%)",
+          background: `radial-gradient(ellipse at 50% 0%, rgba(${rgb}, 0.12), transparent 68%)`,
         }}
       />
 

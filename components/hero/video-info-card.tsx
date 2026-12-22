@@ -2,17 +2,6 @@ import type { VideoInfo, FormatOption } from "@video-downloader/types";
 import { formatDuration, getHighResThumbnail } from "@/lib/format";
 import { getBrandTheme } from "@/lib/theme";
 
-const BRAND_GRADIENT_STOPS = {
-  instagram: ["131,58,180", "253,29,29", "252,176,69"],
-  tiktok: ["0,242,254", "254,44,85"],
-} as const;
-
-function brandGradient(platform: keyof typeof BRAND_GRADIENT_STOPS, alpha: number): string {
-  const stops = BRAND_GRADIENT_STOPS[platform];
-  const parts = stops.map((rgb, i) => `rgba(${rgb},${alpha}) ${Math.round((i / (stops.length - 1)) * 100)}%`);
-  return `linear-gradient(135deg, ${parts.join(", ")})`;
-}
-
 export function VideoInfoCard({
   video,
   itemIndex,
@@ -27,24 +16,23 @@ export function VideoInfoCard({
   onThumbnailClick?: (video: VideoInfo) => void;
 }) {
   const brandTheme = getBrandTheme(video.platform || video.source);
-  const isInstagram = video.platform === "instagram" || video.source?.includes("instagram");
-  const isTikTok = video.platform === "tiktok" || video.source?.includes("tiktok");
-  // Duration can legitimately be unknown (0) for a real video; formats are the reliable signal.
   const isVideo =
     video.duration > 0 ||
-    (formats ? formats.some((f) => f.type === "video" || f.type === "gif") : !isInstagram);
+    (formats ? formats.some((f) => f.type === "video" || f.type === "gif") : true);
   const thumbUrl = getHighResThumbnail(video.thumbnail, video.source);
 
-  const brandKey = isInstagram ? "instagram" : isTikTok ? "tiktok" : undefined;
-  const labelStyle: React.CSSProperties | undefined = brandKey
-    ? {
-      backgroundImage: brandGradient(brandKey, 1),
-      WebkitBackgroundClip: "text",
-      backgroundClip: "text",
-      WebkitTextFillColor: "transparent",
-      color: "transparent",
-    }
-    : undefined;
+  let cardStyle: React.CSSProperties = {};
+  if (brandTheme.gradient) {
+    cardStyle = {
+      background: brandTheme.gradient,
+      boxShadow: brandTheme.glowShadow,
+      borderColor: brandTheme.borderColor || "rgba(255,255,255,0.12)",
+    };
+  }
+
+  const labelStyle: React.CSSProperties = {
+    color: brandTheme.primary,
+  };
 
   const handleThumbClick = (e: React.MouseEvent) => {
     if (onThumbnailClick) {
@@ -55,28 +43,23 @@ export function VideoInfoCard({
 
   return (
     <div
+      style={cardStyle}
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
-      className={`relative flex animate-fade-up flex-col gap-4 rounded-xl border border-line bg-surface p-4 transition-colors sm:p-5 ${onClick ? "cursor-pointer hover:border-amber/50" : ""
-        }`}
+      className={`relative flex animate-fade-up flex-col gap-4 rounded-xl border border-line bg-surface p-4 transition-colors sm:p-5 ${
+        onClick ? "cursor-pointer hover:border-amber/50" : ""
+      }`}
     >
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          {brandKey ? (
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ background: brandGradient(brandKey, 1) }}
-            />
-          ) : (
-            <span className="h-1.5 w-1.5 rounded-full bg-amber" />
-          )}
+          <span
+            className="h-2.5 w-2.5 rounded-full"
+            style={{ background: brandTheme.primary }}
+          />
 
-          <p
-            style={labelStyle}
-            className={`text-xs font-medium ${brandKey ? "" : "text-ink-muted"}`}
-          >
-            {brandTheme.badgeLabel || video.source}
+          <p style={labelStyle} className="text-xs font-semibold uppercase tracking-wider">
+            {brandTheme.badgeLabel || `Detected on ${video.source}`}
           </p>
         </div>
 
@@ -90,8 +73,9 @@ export function VideoInfoCard({
       <div className="flex gap-4 sm:gap-5">
         <div
           onClick={handleThumbClick}
-          className={`group relative ${isVideo ? "aspect-video" : "aspect-square"} w-28 flex-none overflow-hidden rounded-lg bg-surface-raised sm:w-40 ${onThumbnailClick ? "cursor-pointer hover:ring-2 hover:ring-amber/50 transition-all" : ""
-            }`}
+          className={`group relative ${isVideo ? "aspect-video" : "aspect-square"} w-28 flex-none overflow-hidden rounded-lg bg-surface-raised sm:w-40 ${
+            onThumbnailClick ? "cursor-pointer hover:ring-2 hover:ring-amber/50 transition-all" : ""
+          }`}
         >
           {video.thumbnail ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -100,7 +84,6 @@ export function VideoInfoCard({
               alt=""
               referrerPolicy="no-referrer"
               onError={(e) => {
-                // maxresdefault.jpg doesn't exist for many YouTube videos: fall back to the original.
                 const img = e.currentTarget;
                 if (img.dataset.fallback !== "1" && video.thumbnail && img.src !== video.thumbnail) {
                   img.dataset.fallback = "1";

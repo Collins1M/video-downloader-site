@@ -22,6 +22,7 @@ import { GalleryResults } from "./gallery-results";
 import { AgeConsentModal } from "./age-consent-modal";
 import { AuthConsentModal } from "./auth-consent-modal";
 import { MediaPreviewModal } from "./media-preview-modal";
+import { useTheme } from "@/components/theme-provider";
 
 type Flow =
   | { step: "idle" }
@@ -47,9 +48,9 @@ export function DownloaderPanel() {
   const [batchProgress, setBatchProgress] = useState<GalleryDownloadProgressState | null>(null);
   const eventSourceRef = useRef<EventSource | null>(null);
   const lastResultRef = useRef<AnalyzeResponse | null>(null);
-  // The user's answer to the age prompt for the URL currently analysed. Sent with the download
-  // so the worker can re-extract age-gated media (it used to fail there).
   const ageConsentRef = useRef(false);
+
+  const { theme, setThemeFromSource } = useTheme();
 
   const stopStreaming = useCallback(() => {
     if (eventSourceRef.current) {
@@ -180,6 +181,7 @@ export function DownloaderPanel() {
       } else {
         const analyzeRes = result as AnalyzeResponse;
         lastResultRef.current = analyzeRes;
+        setThemeFromSource(analyzeRes.video.source || analyzeRes.video.platform);
         setFlow({ step: "analyzed", result: analyzeRes });
       }
     } catch (err) {
@@ -379,7 +381,7 @@ export function DownloaderPanel() {
 
       {(flow.step === "idle" || flow.step === "error") && (
         <>
-          <UrlInputForm url={url} onUrlChange={setUrl} onSubmit={() => handleAnalyze(false)} disabled={false} />
+          <UrlInputForm url={url} onUrlChange={setUrl} onSubmit={() => handleAnalyze(false)} disabled={false} themePrimary={theme.primary} />
           {flow.step === "error" && (
             <p role="alert" className="mt-3 text-center text-sm text-amber">{flow.message}</p>
           )}
@@ -397,6 +399,7 @@ export function DownloaderPanel() {
               onDownloadAll={handleDownloadAll}
               onSelectFormat={handleSelectFormat}
               onPreview={(video, formats) => setPreviewMedia({ ...video, formats })}
+              themePrimary={theme.primary}
             />
           ) : (
             <>
@@ -420,7 +423,7 @@ export function DownloaderPanel() {
       )}
 
       {flow.step === "starting-download" && (
-        <DownloadProgress progress={0} formatLabel={flow.formatLabel} phase="starting" />
+        <DownloadProgress progress={0} formatLabel={flow.formatLabel} phase="starting" themePrimary={theme.primary} />
       )}
 
       {flow.step === "downloading" && (
@@ -429,6 +432,7 @@ export function DownloaderPanel() {
           formatLabel={flow.formatLabel}
           phase={flow.phase}
           onCancel={flow.phase === "processing" ? handleCancel : undefined}
+          themePrimary={theme.primary}
         />
       )}
 

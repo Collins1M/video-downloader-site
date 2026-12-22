@@ -8,11 +8,13 @@ export function UrlInputForm({
   onUrlChange,
   onSubmit,
   disabled,
+  themePrimary,
 }: {
   url: string;
   onUrlChange: (value: string) => void;
   onSubmit: () => void;
   disabled: boolean;
+  themePrimary?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -22,8 +24,6 @@ export function UrlInputForm({
       if (text) onUrlChange(text.trim());
       inputRef.current?.focus();
     } catch {
-      // Clipboard permission denied — just focus the field so the
-      // person can paste manually with Cmd/Ctrl+V.
       inputRef.current?.focus();
     }
   }
@@ -77,7 +77,8 @@ export function UrlInputForm({
       <button
         type="submit"
         disabled={disabled || !url.trim()}
-        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber py-3.5 font-display text-sm font-medium tracking-tight text-void transition-all hover:bg-amber-bright disabled:cursor-not-allowed disabled:bg-surface-raised disabled:text-ink-muted sm:mx-auto sm:w-auto sm:px-10"
+        style={themePrimary ? { background: themePrimary } : undefined}
+        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber py-3.5 font-display text-sm font-medium tracking-tight text-void transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:bg-surface-raised disabled:text-ink-muted sm:mx-auto sm:w-auto sm:px-10"
       >
         {disabled && <Loader2 className="h-4 w-4 animate-spin" />}
         {disabled ? "Checking link…" : "Check link"}

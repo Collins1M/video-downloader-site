@@ -7,11 +7,13 @@ export function DownloadProgress({
   formatLabel,
   phase,
   onCancel,
+  themePrimary,
 }: {
   progress: number;
   formatLabel: string;
   phase: "starting" | "processing" | "sending";
   onCancel?: () => void;
+  themePrimary?: string;
 }) {
   const heading =
     phase === "starting"
@@ -41,12 +43,12 @@ export function DownloadProgress({
 
       {phase === "sending" ? (
         <div className="mt-6 flex items-center gap-2 text-sm text-ink-muted">
-          <LoaderCircle className="h-4 w-4 animate-spin text-amber" aria-hidden="true" />
+          <LoaderCircle className="h-4 w-4 animate-spin" style={themePrimary ? { color: themePrimary } : undefined} aria-hidden="true" />
           <span>The file is ready. Transferring it now…</span>
         </div>
       ) : phase === "starting" ? (
         <div className="mt-6 flex items-center gap-2 text-sm text-ink-muted">
-          <LoaderCircle className="h-4 w-4 animate-spin text-amber" aria-hidden="true" />
+          <LoaderCircle className="h-4 w-4 animate-spin" style={themePrimary ? { color: themePrimary } : undefined} aria-hidden="true" />
           <span>Adding your request to the queue…</span>
         </div>
       ) : (
@@ -60,8 +62,11 @@ export function DownloadProgress({
             className="h-2 w-full overflow-hidden rounded-full bg-surface-raised"
           >
             <div
-              className="h-full rounded-full bg-amber transition-[width] duration-500 ease-out"
-              style={{ width: `${Math.max(4, Math.min(100, progress))}%` }}
+              className="h-full rounded-full transition-[width] duration-500 ease-out"
+              style={{
+                width: `${Math.max(4, Math.min(100, progress))}%`,
+                ...(themePrimary ? { background: themePrimary } : {}),
+              }}
             />
           </div>
           <div className="mt-2 flex items-center justify-between text-sm text-ink-muted">

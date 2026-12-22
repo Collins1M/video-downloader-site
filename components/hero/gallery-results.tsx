@@ -9,12 +9,14 @@ export function GalleryResults({
   onDownloadAll,
   onSelectFormat,
   onPreview,
+  themePrimary,
 }: {
   result: AnalyzeResponse & { videos: AnalyzedVideoItem[] };
   isDownloading: boolean;
   onDownloadAll: (videos: AnalyzedVideoItem[]) => void;
   onSelectFormat: (format: FormatOption, itemUrl?: string) => void;
   onPreview: (video: VideoInfo, formats: FormatOption[]) => void;
+  themePrimary?: string;
 }) {
   const isImageGallery = result.videos.every(
     (video) => video.formats.some((format) => format.type === "image") || video.video.duration === 0,
@@ -36,7 +38,8 @@ export function GalleryResults({
           type="button"
           disabled={isDownloading}
           onClick={() => onDownloadAll(result.videos)}
-          className="flex items-center gap-2 rounded-lg bg-amber px-4 py-2.5 text-sm font-medium text-void transition-colors hover:bg-amber-bright disabled:pointer-events-none disabled:opacity-50"
+          style={themePrimary ? { background: themePrimary } : undefined}
+          className="flex items-center gap-2 rounded-lg bg-amber px-4 py-2.5 text-sm font-medium text-void transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           {isDownloading ? "Downloading..." : `Download all (${count})`}

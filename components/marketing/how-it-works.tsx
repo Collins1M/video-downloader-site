@@ -1,15 +1,15 @@
 const STEPS = [
   {
-    title: "Paste",
-    body: "Add a link from a supported source.",
+    title: "Paste a link",
+    body: "Drop in a public link from YouTube, Instagram, TikTok, X, and more.",
   },
   {
-    title: "Check the options",
-    body: "See which formats are available for that link.",
+    title: "Preview & pick a format",
+    body: "Inspect the media and choose MP4, MP3, GIF, or individual carousel slides.",
   },
   {
-    title: "Save your file",
-    body: "Choose a format and save the prepared file to your device.",
+    title: "Download directly",
+    body: "Save the file straight to your device with no sign-up or watermarks.",
   },
 ];
 

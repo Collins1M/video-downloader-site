@@ -36,7 +36,7 @@ export function UrlInputForm({
         if (!disabled && url.trim()) onSubmit();
       }}
     >
-      <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 transition-colors focus-within:border-amber/50 sm:rounded-2xl sm:px-5 sm:py-4">
+      <div className="glass-card flex items-center gap-3 rounded-2xl px-4 py-4 transition-all focus-within:border-amber/60 focus-within:ring-2 focus-within:ring-amber/20 sm:px-6 sm:py-5">
         <Link2 className="hidden h-5 w-5 flex-none text-ink-muted sm:block" strokeWidth={1.5} />
 
         <input
@@ -51,7 +51,7 @@ export function UrlInputForm({
           value={url}
           onChange={(e) => onUrlChange(e.target.value)}
           disabled={disabled}
-          className="min-w-0 flex-1 bg-transparent font-mono text-sm text-ink placeholder:text-ink-muted/70 focus:outline-none disabled:opacity-50 sm:text-base"
+          className="min-w-0 flex-1 bg-transparent font-mono text-sm text-ink placeholder:text-ink-muted/75 focus:outline-none disabled:opacity-50 sm:text-base"
         />
 
         {url ? (
@@ -59,7 +59,7 @@ export function UrlInputForm({
             type="button"
             onClick={() => onUrlChange("")}
             aria-label="Clear URL"
-            className="flex-none rounded-md p-1.5 text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+            className="flex-none rounded-lg p-2 text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -67,7 +67,7 @@ export function UrlInputForm({
           <button
             type="button"
             onClick={handlePaste}
-            className="flex-none rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+            className="flex-none rounded-lg px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
           >
             Paste
           </button>
@@ -78,9 +78,9 @@ export function UrlInputForm({
         type="submit"
         disabled={disabled || !url.trim()}
         style={themePrimary ? { background: themePrimary } : undefined}
-        className="group mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-amber py-3.5 font-display text-sm font-medium tracking-tight text-void transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:bg-surface-raised disabled:text-ink-muted sm:mx-auto sm:w-auto sm:px-10"
+        className="group mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-amber py-4 font-display text-base font-semibold tracking-tight text-void shadow-lg transition-all hover:opacity-95 hover:shadow-amber/25 disabled:cursor-not-allowed disabled:bg-surface-raised disabled:text-ink-muted sm:mx-auto sm:w-auto sm:px-12"
       >
-        {disabled && <Loader2 className="h-4 w-4 animate-spin" />}
+        {disabled && <Loader2 className="h-5 w-5 animate-spin" />}
         {disabled ? "Checking link…" : "Check link"}
       </button>
     </form>

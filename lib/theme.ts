@@ -114,7 +114,7 @@ export function getBrandTheme(source?: string): BrandTheme {
       return regex.test(key) || key === brand;
     })?.[1];
 
-  if (!config) return { ...DEFAULT_THEME, name: source, badgeLabel: source };
+  if (!config) return { ...DEFAULT_THEME, name: source };
 
   return {
     ...config,

@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 const FAQS = [
   {
     q: "Which sites are supported?",
-    a: "Reel supports some publicly accessible video sources, but not every site or link works. Content that requires a site login or is protected may not be available.",
+    a: "Reel supports publicly accessible videos, audio, and photo carousels from major platforms including YouTube, Instagram, TikTok, and X. Private or login-protected content isn't accessible.",
   },
   {
     q: "Is there a size or length limit?",

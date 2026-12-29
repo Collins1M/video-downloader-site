@@ -38,5 +38,13 @@ export function getHighResThumbnail(thumbnailUrl?: string, source?: string): str
       .replace(/\/sddefault\.jpg$/, "/maxresdefault.jpg")
       .replace(/\/default\.jpg$/, "/maxresdefault.jpg");
   }
+  if (thumbnailUrl.includes("cdninstagram.com")) {
+    return thumbnailUrl
+      .replace(/t51\.71878-15/gi, "t51.2885-15")
+      .replace(/c\d+\.\d+\.\d+\.\d+a_/gi, "")
+      .replace(/s\d+x\d+_/gi, "")
+      .replace(/p\d+x\d+_/gi, "")
+      .replace(/(\?|&)stp=c\d+[^&]*/gi, "");
+  }
   return thumbnailUrl;
 }

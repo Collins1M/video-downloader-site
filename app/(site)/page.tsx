@@ -11,7 +11,7 @@ const structuredData = {
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Web",
   description:
-    "Check available formats for videos from supported online sources.",
+    "Preview and download high-resolution videos, audio streams, and photo carousels from supported online sources.",
   offers: {
     "@type": "Offer",
     price: "0",

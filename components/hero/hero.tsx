@@ -20,31 +20,38 @@ export function Hero() {
   const rgb = hexToRgb(theme.primary);
 
   return (
-    <section id="download" className="relative isolate overflow-hidden px-6 pb-20 pt-16 sm:pb-28 sm:pt-24">
+    <section id="download" className="relative isolate w-full overflow-hidden px-4 pb-24 pt-20 sm:px-8 sm:pb-36 sm:pt-32">
+      {/* Primary dynamic brand ambient light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] opacity-80 transition-all duration-700 ease-out"
         style={{
-          background: `radial-gradient(ellipse at 50% 0%, rgba(${rgb}, 0.12), transparent 68%)`,
+          background: `radial-gradient(ellipse at 50% 0%, rgba(${rgb}, 0.16) 0%, rgba(${rgb}, 0.04) 45%, transparent 75%)`,
+        }}
+      />
+      {/* Secondary soft ambient fill */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-40 -z-20 h-[30rem] blur-3xl opacity-30"
+        style={{
+          background: `radial-gradient(circle at 50% 20%, rgba(${rgb}, 0.25), transparent 70%)`,
         }}
       />
 
-      <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-        <p className="mb-5 text-sm text-ink-muted">No Reel account needed</p>
-
-        <h1 className="text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
-          See what&apos;s available from your link.
+      <div className="relative mx-auto flex max-w-4xl flex-col items-center text-center">
+        <h1 className="text-balance font-display text-2xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
+          Save videos, audio, and photos from any link.
         </h1>
-        <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-ink-muted sm:text-lg">
-          Paste a link to see which video, audio, or image formats the source makes available.
+        <p className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-ink-muted sm:text-xl">
+          Paste a link to preview and download high-resolution videos, audio streams, and photo carousels in seconds.
         </p>
 
-        <div className="mt-9 w-full">
+        <div className="mt-10 w-full max-w-2xl">
           <DownloaderPanel />
         </div>
 
-        <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-muted/75">
-          Some links aren&apos;t supported. Only download content you own or have permission to save.
+        <p className="mt-8 max-w-md text-xs leading-relaxed text-ink-muted/70">
+          Some links may be restricted. Only download content you own or have permission to save.
         </p>
       </div>
     </section>

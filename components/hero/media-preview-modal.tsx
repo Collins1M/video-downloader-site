@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X, ExternalLink } from "lucide-react";
 import type { VideoInfo, FormatOption } from "@video-downloader/types";
 import { getPreviewUrl } from "@/lib/api-shared";
@@ -22,17 +23,36 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
     setVideoError(false);
   }
 
-  // Formats are the reliable signal; duration may be unknown (0) for a genuine video.
-  const isVideo = Boolean(video) && (
-    Boolean(video?.videoUrl) ||
-    (video?.duration ?? 0) > 0 ||
-    (video?.formats ? video.formats.some((f) => f.type === "video" || f.type === "gif") : false)
-  );
+  const isImageSrc = (url?: string) => {
+    if (!url) return false;
+    const lower = url.toLowerCase();
+    return (
+      lower.includes("dst-jpg") ||
+      lower.includes("dst-png") ||
+      lower.includes("regular_photo") ||
+      lower.includes(".jpg") ||
+      lower.includes(".jpeg") ||
+      lower.includes(".png") ||
+      lower.includes(".webp")
+    );
+  };
+
+  const isImageFormat = video?.formats
+    ? video.formats.some((f) => f.type === "image")
+    : isImageSrc(video?.videoUrl) || isImageSrc(video?.thumbnail);
+
+  const isVideo =
+    Boolean(video) &&
+    !isImageFormat &&
+    !isImageSrc(video?.videoUrl) &&
+    (
+      Boolean(video?.videoUrl?.match(/\.(mp4|webm|mov|m4v)(\?|$)/i)) ||
+      (video?.duration ?? 0) > 0 ||
+      (video?.formats ? video.formats.some((f) => f.type === "video" || f.type === "gif") : false)
+    );
   const isImage = !isVideo;
   const isHls = video?.previewKind === "hls";
 
-  // Only a real media URL (from the backend) is ever handed to the player. It is relayed through
-  // the API so hotlink protection / IP-bound CDN links can't break playback.
   const playableSrc =
     isOpen && !isImage && video?.videoUrl && !videoError ? getPreviewUrl(video.videoUrl) : undefined;
 
@@ -69,7 +89,6 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
           setVideoError(true);
           return;
         }
-        // enableWorker: the CSP has no blob: worker-src, so keep parsing on the main thread.
         const instance = new Hls({ enableWorker: false });
         hls = instance;
         instance.on(Hls.Events.ERROR, (_event: unknown, data: { fatal?: boolean }) => {
@@ -86,32 +105,32 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
     };
   }, [playableSrc, isHls]);
 
-  if (!isOpen || !video) return null;
+  if (!isOpen || !video || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-3 sm:p-6 backdrop-blur-md animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90vh] max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+        className="relative my-auto flex w-full max-h-[90dvh] max-w-4xl lg:max-w-5xl xl:max-w-6xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <h3 className="line-clamp-1 font-display text-sm font-medium text-ink">
+        <div className="flex-none flex items-center justify-between border-b border-line px-5 py-3.5 sm:px-6">
+          <h3 className="line-clamp-2 font-display text-sm font-semibold leading-snug text-ink sm:text-base lg:text-lg">
             {video.title}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
+            className="flex-none ml-4 rounded-lg p-1.5 text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center overflow-auto bg-black/40 p-4 gap-2">
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-auto bg-black/50 p-4 sm:p-6 gap-2">
           {playableSrc ? (
             <video
               key={playableSrc}
@@ -119,7 +138,6 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
               src={isHls ? undefined : playableSrc}
               poster={video.thumbnail || undefined}
               controls
-              // Browsers only allow autoplay when muted; otherwise play() is silently blocked.
               autoPlay
               muted
               playsInline
@@ -128,9 +146,9 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
                 console.warn("[MediaPreviewModal] Playback failed; showing thumbnail instead.");
                 setVideoError(true);
               }}
-              className="max-h-[70vh] w-auto max-w-full rounded-lg shadow-lg bg-black"
+              className="max-h-[65dvh] sm:max-h-[70dvh] w-auto max-w-full rounded-xl shadow-2xl bg-black object-contain"
             />
-          ) : video.thumbnail ? (
+          ) : video.videoUrl || video.thumbnail ? (
             <>
               {!isImage && (
                 <p className="mb-2 font-mono text-xs text-amber">
@@ -141,10 +159,14 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
               )}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={video.thumbnail}
+                src={video.videoUrl || video.thumbnail}
                 alt={video.title}
                 referrerPolicy="no-referrer"
-                className="max-h-[70vh] w-auto max-w-full rounded-lg object-contain shadow-lg"
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  console.log(`[MediaPreviewModal Image Dimensions] ${img.naturalWidth}x${img.naturalHeight} | src: ${img.currentSrc}`);
+                }}
+                className="max-h-[65dvh] sm:max-h-[70dvh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
               />
             </>
           ) : (
@@ -153,7 +175,7 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
         </div>
 
         {(video.videoUrl || video.thumbnail) && (
-          <div className="flex items-center justify-between border-t border-line bg-surface/80 px-5 py-2.5">
+          <div className="flex-none flex items-center justify-between border-t border-line bg-surface/90 px-5 py-3 sm:px-6">
             <span className="font-mono text-xs text-ink-muted">
               {isImage ? "Photo Preview" : playableSrc ? "Video Player" : "Thumbnail Preview"}
             </span>
@@ -168,6 +190,7 @@ export function MediaPreviewModal({ isOpen, video, onClose }: MediaPreviewModalP
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

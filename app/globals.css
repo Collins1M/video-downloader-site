@@ -30,6 +30,20 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(22, 23, 27, 0.85) 0%, rgba(29, 30, 35, 0.78) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-surface {
+    background: rgba(22, 23, 27, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

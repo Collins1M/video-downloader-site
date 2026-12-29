@@ -3,18 +3,18 @@ import { Clock3, Layers, LockKeyhole } from "lucide-react";
 const FEATURES = [
   {
     icon: Layers,
-    title: "Choose from available formats",
-    body: "The options depend on what the source provides. Pick a video, audio, or image format when it's available.",
+    title: "Original quality & multiple formats",
+    body: "Download up to the highest resolution the source provides, or extract audio-only tracks and GIFs.",
   },
   {
     icon: Clock3,
-    title: "Files are kept temporarily",
-    body: "A file is prepared on our server so it can be delivered to your device, then removed after transfer or expiry.",
+    title: "Carousel & playlist support",
+    body: "Preview multi-slide photo posts and playlists, then save individual items or everything at once.",
   },
   {
     icon: LockKeyhole,
-    title: "Site restrictions still apply",
-    body: "Reel can't access private links or content that requires signing in to its source.",
+    title: "No account required",
+    body: "Start downloading right away without creating an account. Only public, non-restricted links are supported.",
   },
 ];
 

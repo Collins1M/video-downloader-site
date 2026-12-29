@@ -18,19 +18,41 @@ export function GalleryResults({
   onPreview: (video: VideoInfo, formats: FormatOption[]) => void;
   themePrimary?: string;
 }) {
-  const isImageGallery = result.videos.every(
-    (video) => video.formats.some((format) => format.type === "image") || video.video.duration === 0,
-  );
+  const imageCount = result.videos.filter(
+    (v) => v.formats.some((f) => f.type === "image") || v.video.duration === 0,
+  ).length;
+  const videoCount = result.videos.length - imageCount;
   const count = result.totalVideos || result.videos.length;
-  const collectionLabel = isImageGallery ? `${count} photos` : `${count} videos`;
-  const fallbackTitle = isImageGallery ? "Photos in this post" : "Videos in this playlist";
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  let collectionLabel = plural(count, "item");
+  if (imageCount > 0 && videoCount > 0) {
+    collectionLabel = `${plural(imageCount, "photo")}, ${plural(videoCount, "video")}`;
+  } else if (imageCount > 0) {
+    collectionLabel = plural(imageCount, "photo");
+  } else {
+    collectionLabel = plural(videoCount, "video");
+  }
+
+  const getContrastText = (hex: string): string => {
+    let clean = hex.replace("#", "");
+    if (clean.length === 3) clean = clean.split("").map((c) => c + c).join("");
+    const num = parseInt(clean, 16);
+    if (Number.isNaN(num)) return "#0a0a0a";
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance > 0.6 ? "#0a0a0a" : "#ffffff";
+  };
+
+  const fallbackTitle = imageCount > 0 && videoCount > 0 ? "Media items in this post" : imageCount > 0 ? "Photos in this post" : "Videos in this playlist";
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col items-start justify-between gap-4 border-y border-line py-5 sm:flex-row sm:items-center">
+      <div className="glass-surface flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
-          <p className="text-sm text-ink-muted">{collectionLabel}</p>
-          <h2 className="mt-1 font-display text-lg font-medium text-ink">
+          <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">{collectionLabel}</p>
+          <h2 className="mt-1 font-display text-lg font-semibold text-ink sm:text-xl">
             {result.playlistTitle || fallbackTitle}
           </h2>
         </div>
@@ -38,16 +60,16 @@ export function GalleryResults({
           type="button"
           disabled={isDownloading}
           onClick={() => onDownloadAll(result.videos)}
-          style={themePrimary ? { background: themePrimary } : undefined}
-          className="flex items-center gap-2 rounded-lg bg-amber px-4 py-2.5 text-sm font-medium text-void transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-50"
+          style={themePrimary ? { background: themePrimary, color: getContrastText(themePrimary) } : undefined}
+          className="flex items-center gap-2 rounded-xl bg-amber px-5 py-3 font-display text-sm font-semibold text-void shadow-md transition-opacity hover:opacity-95 disabled:pointer-events-none disabled:opacity-50"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
-          {isDownloading ? "Downloading..." : `Download all (${count})`}
+          {isDownloading ? "Downloading..." : `Download all (${count} · Best quality)`}
         </button>
       </div>
 
       {result.videos.map((item, index) => (
-        <div key={item.id || index} className="space-y-4 border-t border-line/60 pt-5 first:border-t-0 first:pt-0">
+        <div key={item.id || index} className="space-y-4 pt-2 first:pt-0">
           <VideoInfoCard
             video={item.video}
             itemIndex={index}
